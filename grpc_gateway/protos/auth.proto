@@ -1,0 +1,179 @@
+syntax = "proto3";
+
+package auth;
+
+//////////////////////////////////////////////////////
+/////////////////////// ENUM /////////////////////////
+//////////////////////////////////////////////////////
+
+enum Role {
+  UNKNOWN = 0;
+  ADMIN = 1;
+  OWNER_EVENT = 2;
+  CLIENT = 3;
+}
+
+////////////////////////////////////////////////////////
+////////////////////// SERVICE /////////////////////////
+////////////////////////////////////////////////////////
+
+service AuthService {
+
+  // ================= AUTH =================
+
+  rpc RegisterClient (RegisterClientRequest) returns (RegisterClientResponse);
+  rpc RegisterOwner (RegisterOwnerRequest) returns (RegisterOwnerResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc ValidateToken (ValidateRequest) returns (ValidateResponse);
+  rpc InvalidateToken (InvalidateRequest) returns (InvalidateResponse);
+
+  // ================= GET =================
+
+  rpc GetClient (GetUserRequest) returns (GetUserResponse);
+  rpc GetOwner (GetUserRequest) returns (GetUserResponse);
+  rpc GetAllClients (AdminRequest) returns (GetUsersResponse);
+  rpc GetAllOwners (AdminRequest) returns (GetUsersResponse);
+
+  // ================= DELETE =================
+
+  rpc DeleteClient (DeleteUserRequest) returns (DeleteResponse);
+  rpc DeleteOwner (DeleteUserRequest) returns (DeleteResponse);
+
+  // owners can't delete their own clients, so, it's only admin bound
+  rpc DeleteAllClients (AdminRequest) returns (DeleteResponse);
+  rpc DeleteAllOwners (AdminRequest) returns (DeleteResponse);
+
+  // ================= PATCH =================
+
+  rpc PatchOwner (PatchRequest) returns (PatchResponse);
+  rpc PatchClient (PatchRequest) returns (PatchResponse);
+}
+
+
+////////////////////////////////////////////////////////
+//////////////////// AUTH MESSAGES /////////////////////
+////////////////////////////////////////////////////////
+
+message RegisterClientRequest {
+  string email = 1;
+  string password = 2;
+  string nume = 3;
+  string prenume = 4;
+  map<string, string> social_media = 5;
+}
+
+message RegisterClientResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message RegisterOwnerRequest {
+  string token = 1;   // must be ADMIN
+  string email = 2;
+  string password = 3;
+}
+
+message RegisterOwnerResponse {
+  bool success = 1;
+  string message = 2;
+  int32 id = 3;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string token = 1;
+  Role role = 2;
+  int32 id = 3;
+  string error = 4;
+}
+
+message ValidateRequest {
+  string token = 1;
+}
+
+message ValidateResponse {
+  bool valid = 1;
+  string message = 2;
+}
+
+message InvalidateRequest {
+  string token = 1;
+}
+
+message InvalidateResponse {
+  bool success = 1;
+}
+
+//////////////////////////////////////////////////////
+////////////////////// COMMON ////////////////////////
+//////////////////////////////////////////////////////
+
+message AdminRequest {
+  string token = 1;
+}
+
+message GetUserRequest {
+  string token = 1;
+  string email = 2;
+}
+
+message DeleteUserRequest {
+  string token = 1;
+  string email = 2;
+}
+
+message DeleteResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message PatchResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+//////////////////////////////////////////////////////
+//////////////////// USER MODEL //////////////////////
+//////////////////////////////////////////////////////
+
+message User {
+  int32 id = 1;
+  string email = 2;
+  Role role = 3;
+
+  // Populated only for clients
+  string nume = 4;
+  string prenume = 5;
+  map<string, string> social_media = 6;
+}
+
+message GetUserResponse {
+  bool success = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message GetUsersResponse {
+  bool success = 1;
+  string message = 2;
+  repeated User users = 3;
+}
+
+//////////////////////////////////////////////////////
+//////////////////// PATCH OWNER /////////////////////
+//////////////////////////////////////////////////////
+
+message PatchRequest {
+  string token = 1;
+  string email = 2;  // target user
+  /*
+  * Role modification does not make sense, and email changing,
+  * too. (If we need email change, just recreate the account).
+  * In the end, just password modification makes sense.
+  */
+  string new_password = 3;
+}

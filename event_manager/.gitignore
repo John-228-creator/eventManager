@@ -1,0 +1,12 @@
+# IDE/editor folders
+.idea/
+
+# Python virtual environment
+.venv/
+
+# Environment variables
+.env
+
+# Cache
+__pycache__/
+

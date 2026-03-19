@@ -1,0 +1,135 @@
+/*-----------------------------------------*/
+/* ------------ Owner styles --------------*/
+/*-----------------------------------------*/
+
+
+.user-text {
+    text-align: center;
+    margin: 80px auto 50px;
+}
+
+.user-card {
+    background-color: #39383C;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 5%;
+    border-radius: 7px;
+}
+
+.user-card-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 35%;
+}
+
+.user-card-left {
+    margin: 15px 0 15px 5%;
+    width: 35%;
+}
+
+.user-card-right button {
+    border: none;
+    border-radius: 5px;
+    width: 120px;
+    height: 35px;
+    margin: 0 10px;
+}
+
+.update-user-button {
+    background-color: lightseagreen;
+}
+.update-user-button:hover {
+    transition-duration: 0.1s;
+}
+
+.delete-user-button {
+    background-color: darkred;
+}
+.delete-user-button:hover {
+    transition-duration: 0.1s;
+}
+
+.add-user-button {
+    width: 200px;
+    height: 60px;
+    border: none;
+    border-radius: 5px;
+    display: block;
+    margin: 40px auto 60px;
+    background-color: #1b531b;
+    font-size: 20px;
+}
+
+.user-email {
+    display: flex;
+    align-items: center;
+}
+
+.user-email h3 {
+    margin-right: 5px;
+}
+
+.success-msg{
+    text-align: center;
+    color: #4eb44e;
+}
+
+.error-msg{
+    text-align: center;
+    color: red;
+}
+
+
+/* ------------- Form page styles ------------- */
+
+.add-user-form {
+    width: 70%;
+    margin: 50px auto;
+    padding: 10px 14px 10px 10px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.add-user-form input {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 7px;
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.add-user-form-button,
+.add-user-form button {
+    background-color: #635652;
+    display: block;
+    border: none;
+    width: 30%;
+    height: 50px;
+    border-radius: 7px;
+    margin: 10px auto;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.add-user-form-button:hover,
+.add-user-form button:hover {
+    background-color: lightblue;
+    transition-duration: 0.1s;
+}
+
+.form-page-title {
+    margin-top: 50px;
+}
+
+
+.social-media-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+.social-media-inputs input {
+    flex: 1;
+}

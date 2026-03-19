@@ -1,0 +1,9 @@
+grpcio
+grpcio-tools
+PyJWT
+redis==5.0.1
+httpx
+peewee
+bcrypt
+python-dotenv
+PyMySQL
